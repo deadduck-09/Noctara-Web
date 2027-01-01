@@ -1,0 +1,1532 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#07050f" />
+    <meta
+      name="description"
+      content="Noctara-dots — a living, breathing Arch Linux desktop rice built around Noctalia v5 for Niri, Hyprland, MangoWM and Umbriel."
+    />
+    <title>Noctara-dots — your desktop, after dark</title>
+    <link rel="icon" type="image/png" href="assets/Logo.png" />
+    <link
+      rel="preload"
+      as="image"
+      href="assets/wallpapers/vagabond-2.jpg"
+      type="image/jpeg"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="hero.css?v=11" />
+    <link rel="stylesheet" href="site.css?v=11" />
+    <link rel="stylesheet" href="features.css?v=12" />
+    <link rel="stylesheet" href="alive.css?v=1" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body>
+    <div class="page-wall" aria-hidden="true"></div>
+    <canvas id="stars" aria-hidden="true"></canvas>
+
+    <div class="aurora" aria-hidden="true">
+      <span class="blob blob-1"></span>
+      <span class="blob blob-2"></span>
+      <span class="blob blob-3"></span>
+    </div>
+    <div class="spotlight" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="cursor-aura" id="cursorAura" aria-hidden="true"></div>
+    <div class="scroll-progress" aria-hidden="true">
+      <span id="scrollProgress"></span>
+    </div>
+
+    <header class="topbar" id="topbar">
+      <a class="brand" href="#top" aria-label="Noctara-dots home">
+        <img src="assets/Logo.png" width="512" height="382" alt="" />
+        <span class="brand-text">noctara<span>.dots</span></span>
+      </a>
+
+      <nav class="top-nav" aria-label="Page sections">
+        <a href="#features" data-nav="features">Features</a>
+        <a href="#build" data-nav="build">Install</a>
+        <a href="#vault" data-nav="vault">Docs</a>
+      </nav>
+
+      <div class="top-right">
+        <div class="system-pill">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>Arch Linux · Wayland</span>
+        </div>
+        <a
+          class="nav-link"
+          href="https://github.com/deadduck-09/Noctara-Dots"
+          target="_blank"
+          rel="noopener"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16">
+            <path
+              fill="currentColor"
+              d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.03c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.4-1.27.74-1.56-2.57-.3-5.27-1.29-5.27-5.72 0-1.27.45-2.3 1.2-3.11-.12-.3-.52-1.48.11-3.07 0 0 .98-.31 3.19 1.18a11.1 11.1 0 0 1 5.81 0c2.21-1.5 3.19-1.18 3.19-1.18.63 1.59.23 2.78.11 3.07.75.81 1.2 1.84 1.2 3.11 0 4.44-2.71 5.41-5.29 5.7.42.36.79 1.07.79 2.16v3.21c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7Z"
+            />
+          </svg>
+          <span>GitHub</span>
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="page-main" id="top">
+      <!-- ══ Hero ═══════════════════════════════════════════════════ -->
+      <section class="hero hero-docs" aria-label="Introduction">
+        <div class="hero-docs-content">
+          <div class="hero-docs-logo-wrap">
+            <span class="hero-docs-halo" aria-hidden="true"></span>
+            <img
+              class="hero-docs-logo"
+              src="assets/Logo.png"
+              width="512"
+              height="382"
+              alt="Noctara logo"
+            />
+          </div>
+
+          <h1 class="hero-docs-title" id="hero-title">Noctara</h1>
+
+          <p class="hero-docs-tagline">
+            Modern desktop experience for Niri, Hyprland, MangoWM &amp;
+            Umbriel<br />
+            Because your desktop deserves <em>better life choices.</em>
+          </p>
+
+          <div class="hero-docs-actions">
+            <a class="hero-cta hero-cta-primary" href="#build">
+              <span>Get Started</span>
+            </a>
+            <a
+              class="hero-cta hero-cta-alt"
+              href="https://github.com/deadduck-09/Noctara-Dots"
+              target="_blank"
+              rel="noopener"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                width="16"
+                height="16"
+              >
+                <path
+                  fill="currentColor"
+                  d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.03c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.4-1.27.74-1.56-2.57-.3-5.27-1.29-5.27-5.72 0-1.27.45-2.3 1.2-3.11-.12-.3-.52-1.48.11-3.07 0 0 .98-.31 3.19 1.18a11.1 11.1 0 0 1 5.81 0c2.21-1.5 3.19-1.18 3.19-1.18.63 1.59.23 2.78.11 3.07.75.81 1.2 1.84 1.2 3.11 0 4.44-2.71 5.41-5.29 5.7.42.36.79 1.07.79 2.16v3.21c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7Z"
+                />
+              </svg>
+              <span>GitHub</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="footer-left">
+          <span class="footer-label">Built for</span>
+          <span class="comp-list"
+            >Niri<i></i>Hyprland<i></i>MangoWM<i></i>Umbriel</span
+          >
+        </div>
+        <a class="scroll-cue" href="#preview">
+          <span class="scroll-mouse" aria-hidden="true"><i></i></span>
+          <span>Scroll to explore</span>
+        </a>
+        <div class="footer-right">
+          <span class="version">installer v3.4.0</span>
+        </div>
+      </footer>
+      <div class="marquee-wrap" aria-hidden="true">
+        <div class="marquee">
+          <div class="marquee-track">
+            <div class="marquee-group">
+              Niri <b>✦</b> <span class="outline">Hyprland</span> <b>✦</b>
+              <em>MangoWM</em> <b>✦</b> Umbriel <b>✦</b>
+              <span class="outline">Noctalia v5</span> <b>✦</b> Arch Linux
+              <b>✦</b> <em>Wayland</em> <b>✦</b> Kitty <b>✦</b>
+              <span class="outline">Neovim</span> <b>✦</b> Noctara Walls
+              <b>✦</b>
+            </div>
+            <div class="marquee-group">
+              Niri <b>✦</b> <span class="outline">Hyprland</span> <b>✦</b>
+              <em>MangoWM</em> <b>✦</b> Umbriel <b>✦</b>
+              <span class="outline">Noctalia v5</span> <b>✦</b> Arch Linux
+              <b>✦</b> <em>Wayland</em> <b>✦</b> Kitty <b>✦</b>
+              <span class="outline">Neovim</span> <b>✦</b> Noctara Walls
+              <b>✦</b>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ 00 · Desktop preview ═══════════════════════════════════ -->
+      <section
+        class="section preview"
+        id="preview"
+        aria-labelledby="preview-title"
+      >
+        <div class="section-glow glow-b" aria-hidden="true"></div>
+        <div class="section-inner">
+          <header class="section-head section-head-center reveal">
+            <span class="section-kicker"><i>00</i> In motion</span>
+            <h2 class="section-title" id="preview-title">
+              The desktop, <em>up close.</em>
+            </h2>
+            <p class="section-lede">
+              Six real views from the finished rice. Pick a mood and the whole
+              page follows — wallpaper included.
+            </p>
+          </header>
+
+          <div class="theme-dock reveal">
+            <b>Pick a mood ✦</b>
+            <div
+              class="theme-options"
+              role="group"
+              aria-label="Pick a palette for the page"
+            >
+              <button
+                class="theme-chip is-active"
+                type="button"
+                aria-pressed="true"
+                data-name="Nebula"
+                data-accent="#c9a6ff"
+                data-accent2="#ffbae8"
+                style="--chip-a: #c9a6ff; --chip-b: #ffbae8"
+              >
+                <i></i>Nebula
+              </button>
+              <button
+                class="theme-chip"
+                type="button"
+                aria-pressed="false"
+                data-name="Glacier"
+                data-accent="#8fd0ff"
+                data-accent2="#9eb7ff"
+                style="--chip-a: #8fd0ff; --chip-b: #9eb7ff"
+              >
+                <i></i>Glacier
+              </button>
+              <button
+                class="theme-chip"
+                type="button"
+                aria-pressed="false"
+                data-name="Ember"
+                data-accent="#ffd27a"
+                data-accent2="#ff9d5c"
+                style="--chip-a: #ffd27a; --chip-b: #ff9d5c"
+              >
+                <i></i>Ember
+              </button>
+              <button
+                class="theme-chip"
+                type="button"
+                aria-pressed="false"
+                data-name="Matcha"
+                data-accent="#b8f08a"
+                data-accent2="#6fe0c2"
+                style="--chip-a: #b8f08a; --chip-b: #6fe0c2"
+              >
+                <i></i>Matcha
+              </button>
+              <button
+                class="theme-chip"
+                type="button"
+                aria-pressed="false"
+                data-name="Bubblegum"
+                data-accent="#ff9fe0"
+                data-accent2="#c9a6ff"
+                style="--chip-a: #ff9fe0; --chip-b: #c9a6ff"
+              >
+                <i></i>Bubblegum
+              </button>
+            </div>
+            <div class="theme-footer">
+              <span class="theme-status" id="themeStatus"
+                >Pick a palette to repaint the page</span
+              >
+              <button class="text-btn" id="themeReset" type="button" hidden>
+                Reset ↺
+              </button>
+            </div>
+          </div>
+
+          <section
+            class="stage preview-stage reveal"
+            id="stage"
+            aria-label="Interactive showcase of Noctara-dots"
+          >
+            <div class="stage-backdrop" aria-hidden="true">
+              <img
+                class="watermark"
+                src="assets/Logo.png"
+                width="512"
+                height="382"
+                alt=""
+              />
+              <span class="orbit orbit-1"></span>
+              <span class="orbit orbit-2"></span>
+              <span class="stage-halo"></span>
+            </div>
+
+            <div class="deck" id="deck">
+              <div class="window" id="window">
+                <div class="window-bar">
+                  <div class="window-dots" aria-hidden="true">
+                    <i></i><i></i><i></i>
+                  </div>
+                  <div class="window-title">
+                    <span class="window-glyph" aria-hidden="true"></span>
+                    <span id="windowTitle">desktop</span
+                    ><span class="window-ext">.png</span>
+                  </div>
+                  <button
+                    class="expand-btn"
+                    id="expandBtn"
+                    type="button"
+                    aria-label="Open current scene in fullscreen"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="14"
+                      height="14"
+                      aria-hidden="true"
+                    >
+                      <path
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"
+                      />
+                    </svg>
+                  </button>
+                </div>
+
+                <div
+                  class="screen"
+                  id="screen"
+                  role="button"
+                  tabindex="0"
+                  aria-label="Open the current screenshot in fullscreen"
+                >
+                  <figure
+                    class="scene is-active"
+                    data-name="desktop"
+                    data-theme="Nebula"
+                    data-title="The desktop"
+                    data-desc="A live desktop run by Noctalia — control center, clock, cava and a wallpaper that changes with the palette."
+                    data-accent="#c9a6ff"
+                    data-accent2="#ffbae8"
+                  >
+                    <img
+                      src="assets/themes/nebula/desktop-cc.png"
+                      width="1366"
+                      height="768"
+                      alt="Noctara desktop with the control center open"
+                    />
+                  </figure>
+                  <figure
+                    class="scene"
+                    data-name="niri-overview"
+                    data-theme="Glacier"
+                    data-title="Overview"
+                    data-desc="Every workspace and window laid out in one gesture."
+                    data-accent="#8fd0ff"
+                    data-accent2="#9eb7ff"
+                  >
+                    <img
+                      src="assets/themes/nebula/niri-overview.png"
+                      width="1366"
+                      height="768"
+                      alt="Overview showing terminal, editor and wallpaper windows arranged in a zoomed-out grid"
+                    />
+                  </figure>
+                  <figure
+                    class="scene"
+                    data-name="kitty"
+                    data-theme="Ember"
+                    data-title="Kitty terminal"
+                    data-desc="Fastfetch, Pokémon, and a shell that already matches the rest of the night sky. No twelve-step theme ritual required."
+                    data-accent="#ffd27a"
+                    data-accent2="#ff9d5c"
+                  >
+                    <img
+                      src="assets/themes/nebula/terminal-setup.png"
+                      width="1366"
+                      height="768"
+                      alt="Kitty terminal on the Noctara desktop showing a Pokémon sprite, system info and a split media window"
+                    />
+                  </figure>
+                  <figure
+                    class="scene"
+                    data-name="nvim"
+                    data-theme="Matcha"
+                    data-title="Neovim, tuned"
+                    data-desc="LSP, Telescope, Git signs, and a theme regenerated straight from Noctalia. It looks like a magazine and behaves like a tool."
+                    data-accent="#b8f08a"
+                    data-accent2="#6fe0c2"
+                  >
+                    <img
+                      src="assets/themes/nebula/nvim-setup.png"
+                      width="1366"
+                      height="768"
+                      alt="Neovim open to a Niri configuration file with a large ASCII-art dashboard beside it"
+                    />
+                  </figure>
+                  <figure
+                    class="scene"
+                    data-name="noctara-walls"
+                    data-theme="Bubblegum"
+                    data-title="Noctara Walls"
+                    data-desc="Shuffle your whole mood. A card-deck wallpaper picker that repaints every app the moment you choose."
+                    data-accent="#ff9fe0"
+                    data-accent2="#c9a6ff"
+                  >
+                    <img
+                      src="assets/themes/nebula/noctara-walls.png"
+                      width="1366"
+                      height="768"
+                      alt="Noctara Walls wallpaper picker with a hand of wallpaper cards and layout modes along the bottom"
+                    />
+                  </figure>
+                  <figure
+                    class="scene"
+                    data-name="manga-reader"
+                    data-theme="Nebula"
+                    data-title="Manga &amp; novels"
+                    data-desc="A built-in reader with a library grid for manga and novel."
+                    data-accent="#c9a6ff"
+                    data-accent2="#ffbae8"
+                  >
+                    <img
+                      src="assets/themes/nebula/manga-novel-reader.png"
+                      width="1366"
+                      height="768"
+                      alt="Manga and novel reader panel open beside audio visualizer bars on the desktop"
+                    />
+                  </figure>
+
+                  <div class="screen-sheen" aria-hidden="true"></div>
+                  <div class="screen-scanlines" aria-hidden="true"></div>
+                  <div class="screen-frame" aria-hidden="true"></div>
+                </div>
+              </div>
+
+              <aside class="float-card float-clock" aria-hidden="true">
+                <div class="fc-kicker">
+                  <span class="live-dot"></span> local time
+                </div>
+                <div class="fc-clock" id="clock">00:00</div>
+                <div class="fc-date" id="date">Friday · 01 January</div>
+                <div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              </aside>
+
+              <aside class="float-card float-palette" aria-hidden="true">
+                <div class="fc-kicker">palette.live</div>
+                <div class="swatches"><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="fc-note">sampled from wallpaper</div>
+              </aside>
+            </div>
+
+            <div class="showcase-panel">
+              <div class="scene-info">
+                <div class="scene-index" aria-hidden="true">
+                  <span id="sceneNum">01</span><span class="sep">/</span
+                  ><span id="sceneTotal">06</span>
+                </div>
+                <div class="scene-text">
+                  <h2 id="sceneTitle">The desktop</h2>
+                  <p id="sceneDesc">
+                    A control center that borrows its colors from your wallpaper
+                    — clock, media, weather, and toggles in one quiet corner.
+                  </p>
+                </div>
+              </div>
+
+              <div class="scene-controls">
+                <div
+                  class="dots"
+                  id="dots"
+                  role="group"
+                  aria-label="Choose a showcase scene"
+                ></div>
+                <button
+                  class="round-btn"
+                  id="prevBtn"
+                  type="button"
+                  aria-label="Previous scene"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    aria-hidden="true"
+                  >
+                    <path
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M19 12H5m6-6-6 6 6 6"
+                    />
+                  </svg>
+                </button>
+                <button
+                  class="round-btn"
+                  id="nextBtn"
+                  type="button"
+                  aria-label="Next scene"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    aria-hidden="true"
+                  >
+                    <path
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M5 12h14m-6-6 6 6-6 6"
+                    />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="progress-track" aria-hidden="true">
+                <span id="progressFill"></span>
+              </div>
+            </div>
+          </section>
+
+          <div class="gallery-wrap">
+            <div class="gallery-head reveal">
+              <span class="card-tag">more from the desktop</span>
+            </div>
+            <div class="gallery">
+              <figure class="shot reveal">
+                <div class="shot-frame">
+                  <img
+                    src="assets/themes/nebula/gifi.png"
+                    width="1366"
+                    height="768"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Gifi picker open over the desktop"
+                  />
+                  <figcaption class="shot-cap">
+                    <strong>Say it with a sticker</strong>
+                    <span
+                      >Gifi: emoji, kaomoji, maths and GIFs, one
+                      <kbd>Super</kbd>+<kbd>.</kbd> away.</span
+                    >
+                  </figcaption>
+                </div>
+                <div class="shot-foot">
+                  <span>01</span><span>gifi.png</span>
+                </div>
+              </figure>
+              <figure class="shot reveal">
+                <div class="shot-frame">
+                  <img
+                    src="assets/themes/nebula/noctalia-presets.png"
+                    width="1366"
+                    height="768"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Noctalia preset menu"
+                  />
+                  <figcaption class="shot-cap">
+                    <strong>Switch the whole shell</strong>
+                    <span
+                      >Noctalia presets I made, from Minimal to Island.</span
+                    >
+                  </figcaption>
+                </div>
+                <div class="shot-foot">
+                  <span>02</span><span>noctalia-presets.png</span>
+                </div>
+              </figure>
+              <figure class="shot reveal">
+                <div class="shot-frame">
+                  <img
+                    src="assets/themes/nebula/layout-switcher.png"
+                    width="1366"
+                    height="768"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Layout switcher with previews"
+                  />
+                  <figcaption class="shot-cap">
+                    <strong>Pick your layout</strong>
+                    <span>See each layout before you switch to it.</span>
+                  </figcaption>
+                </div>
+                <div class="shot-foot">
+                  <span>03</span><span>layout-switcher.png</span>
+                </div>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ 01 · Features ═══════════════════════════════════════════ -->
+      <section
+        class="section exclusive"
+        id="exclusive"
+        aria-labelledby="ex-title"
+      >
+        <div class="section-inner">
+          <header class="section-head section-head-center reveal">
+            <span class="section-kicker"><i>01</i> Noctara exclusive</span>
+            <h2 class="section-title" id="ex-title">
+              Made here, <em>by hand.</em>
+            </h2>
+            <p class="section-lede">
+              A visual layout switcher and one-command Noctalia presets. Click
+              around.
+            </p>
+          </header>
+          <div class="ex-grid">
+            <article class="ex-card reveal">
+              <span class="ex-badge">Layout Picker</span>
+              <h3>See the layout before you pick it.</h3>
+              <p>
+                A floating picker with live previews. Use the arrows, number
+                keys and Enter.
+              </p>
+              <div class="ex-btns ex-tabs">
+                <button type="button" data-lay="Scrolling" aria-pressed="true">
+                  Scrolling</button
+                ><button type="button" data-lay="Dwindle" aria-pressed="false">
+                  Dwindle</button
+                ><button type="button" data-lay="Master" aria-pressed="false">
+                  Master</button
+                ><button
+                  type="button"
+                  data-lay="Center Tile"
+                  aria-pressed="false"
+                >
+                  Center Tile</button
+                ><button type="button" data-lay="Tabs" aria-pressed="false">
+                  Tabs</button
+                ><button type="button" data-lay="Stacking" aria-pressed="false">
+                  Stacking
+                </button>
+              </div>
+              <div class="ex-stack">
+                <div class="ex-demo ex-tiles" id="exTiles" aria-hidden="true">
+                  <i>1</i><i>2</i><i>3</i><i>4</i>
+                </div>
+              </div>
+            </article>
+            <article class="ex-card reveal">
+              <span class="ex-badge">Noctalia Presets</span>
+              <h3>A whole new shell, one switch.</h3>
+              <p>
+                Save your look, cycle through presets or pick from the launcher.
+                Plugin settings stay untouched.
+              </p>
+              <div class="ex-btns ex-tabs">
+                <button type="button" data-pre="Default" aria-pressed="true">
+                  Default</button
+                ><button
+                  type="button"
+                  data-pre="Caelestia"
+                  aria-pressed="false"
+                >
+                  Caelestia</button
+                ><button type="button" data-pre="End-4" aria-pressed="false">
+                  End-4</button
+                ><button type="button" data-pre="Island" aria-pressed="false">
+                  Island</button
+                ><button type="button" data-pre="Capsules" aria-pressed="false">
+                  Capsules</button
+                ><button type="button" data-pre="Minimal" aria-pressed="false">
+                  Minimal</button
+                ><button type="button" data-pre="No-Bar" aria-pressed="false">
+                  No-Bar</button
+                ><button
+                  type="button"
+                  data-pre="Noctalia-Default"
+                  aria-pressed="false"
+                >
+                  Noctalia-Default
+                </button>
+              </div>
+              <div class="ex-stack">
+                <div
+                  class="ex-demo ex-shell"
+                  id="exShell"
+                  data-preset="Default"
+                  aria-hidden="true"
+                >
+                  <div class="ex-bar"></div>
+                  <strong id="exName">Default</strong>
+                </div>
+              </div>
+              <code>noctalia-preset.py save NAME · menu</code>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section features"
+        id="features"
+        aria-labelledby="features-title"
+      >
+        <div class="section-glow glow-a" aria-hidden="true"></div>
+        <div class="section-inner">
+          <header class="section-head reveal">
+            <span class="section-kicker"><i>02</i> The pitch</span>
+            <h2 class="section-title" id="features-title">
+              A whole desktop, <em>already yours.</em>
+            </h2>
+            <p class="section-lede">
+              Not a theme pack. Not a pile of dotfiles on a wiki page. A tuned,
+              modular night-sky ecosystem that installs, backs up after itself
+              and still lets you pull it apart.
+            </p>
+          </header>
+
+          <div class="bento">
+            <!-- Compositors -->
+            <article class="bento-card card-compositors reveal" data-spot>
+              <span class="card-tag">pick your window manager</span>
+              <h3>Four compositors. <em>One language.</em></h3>
+              <div class="comp-tabs" role="tablist" aria-label="Compositors">
+                <button
+                  class="comp-tab is-active"
+                  type="button"
+                  role="tab"
+                  id="tab-umbriel"
+                  aria-selected="true"
+                  aria-controls="panel-umbriel"
+                  data-comp="umbriel"
+                >
+                  Umbriel
+                </button>
+                <button
+                  class="comp-tab"
+                  type="button"
+                  role="tab"
+                  id="tab-niri"
+                  aria-selected="false"
+                  aria-controls="panel-niri"
+                  tabindex="-1"
+                  data-comp="niri"
+                >
+                  Niri
+                </button>
+                <button
+                  class="comp-tab"
+                  type="button"
+                  role="tab"
+                  id="tab-hyprland"
+                  aria-selected="false"
+                  aria-controls="panel-hyprland"
+                  tabindex="-1"
+                  data-comp="hyprland"
+                >
+                  Hyprland
+                </button>
+                <button
+                  class="comp-tab"
+                  type="button"
+                  role="tab"
+                  id="tab-mangowm"
+                  aria-selected="false"
+                  aria-controls="panel-mangowm"
+                  tabindex="-1"
+                  data-comp="mangowm"
+                >
+                  MangoWM
+                </button>
+              </div>
+              <div class="comp-panels">
+                <div
+                  class="comp-panel is-active"
+                  role="tabpanel"
+                  id="panel-umbriel"
+                  aria-labelledby="tab-umbriel"
+                  data-comp="umbriel"
+                >
+                  <div class="comp-meta">
+                    <span>Showcase edition</span
+                    ><span>Ordered TOML includes</span>
+                  </div>
+                  <p>
+                    The experimental playground. Shader menus, fifteen animation
+                    presets, scratchpads and a live layout picker bound to
+                    <kbd>Ctrl</kbd>+<kbd>Mod</kbd>+<kbd>L</kbd>.
+                  </p>
+                </div>
+                <div
+                  class="comp-panel"
+                  role="tabpanel"
+                  id="panel-niri"
+                  aria-labelledby="tab-niri"
+                  data-comp="niri"
+                  hidden
+                >
+                  <div class="comp-meta">
+                    <span>Signature edition</span><span>KDL + includes</span>
+                  </div>
+                  <p>
+                    The intended daily driver. Horizontal scrolling columns,
+                    Focus Mode, a single-window tiling helper and the most
+                    polished keybind set of the four.
+                  </p>
+                </div>
+                <div
+                  class="comp-panel"
+                  role="tabpanel"
+                  id="panel-hyprland"
+                  aria-labelledby="tab-hyprland"
+                  data-comp="hyprland"
+                  hidden
+                >
+                  <div class="comp-meta">
+                    <span>Essential edition</span><span>Lua API</span>
+                  </div>
+                  <p>
+                    Useful features on a clean, hackable foundation. Lua
+                    modules, hand-tuned bezier curves and window rules for
+                    people who already speak Hyprland.
+                  </p>
+                </div>
+                <div
+                  class="comp-panel"
+                  role="tabpanel"
+                  id="panel-mangowm"
+                  aria-labelledby="tab-mangowm"
+                  data-comp="mangowm"
+                  hidden
+                >
+                  <div class="comp-meta">
+                    <span>Minimal edition</span><span>INI-like config</span>
+                  </div>
+                  <p>
+                    The least decorated edition: nine tags, readable module
+                    files and zero mystery. A small, calm base to build your own
+                    thing on.
+                  </p>
+                </div>
+              </div>
+              <a
+                class="card-link"
+                href="https://github.com/deadduck-09/Noctara-Dots/blob/main/docs/Compositors.md"
+                target="_blank"
+                rel="noopener"
+                >Compare all four <span aria-hidden="true">↗</span></a
+              >
+            </article>
+
+            <!-- Safety -->
+            <article class="bento-card card-safety reveal" data-spot>
+              <span class="card-tag">safe by default</span>
+              <h3>Your old rice <em>survives.</em></h3>
+              <p>
+                Before a single config moves, the installer timestamps a backup.
+                Did not vibe with it? The menu rolls everything back.
+              </p>
+              <div class="backup-stack" aria-hidden="true">
+                <div class="backup-row">
+                  <i></i><code>~/.config/kitty</code><span>backed up</span>
+                </div>
+                <div class="backup-row">
+                  <i></i><code>~/.config/niri</code><span>backed up</span>
+                </div>
+                <div class="backup-row">
+                  <i></i><code>~/.config/noctalia</code><span>backed up</span>
+                </div>
+                <div class="backup-restore">
+                  <span>↺</span> restore from backup
+                </div>
+              </div>
+            </article>
+
+            <!-- Plugins -->
+            <article class="bento-card card-plugins reveal" data-spot>
+              <span class="card-tag">plugins, bundled &amp; homegrown</span>
+              <h3>Tiny extras. <em>Big personality.</em></h3>
+              <div class="plugin-cloud">
+                <span class="plugin-pill" style="--d: 0s"
+                  >Catwalk <small>CPU cat</small></span
+                >
+                <span class="plugin-pill" style="--d: -1.2s"
+                  >Gifi <small>emoji · GIF · maths</small></span
+                >
+                <span class="plugin-pill" style="--d: -2.1s"
+                  >Pomodoro <small>focus timer</small></span
+                >
+                <span class="plugin-pill" style="--d: -0.6s"
+                  >Clipper <small>clipboard history</small></span
+                >
+                <span class="plugin-pill" style="--d: -1.7s"
+                  >Novel <small>reader + library</small></span
+                >
+                <span class="plugin-pill" style="--d: -2.6s"
+                  >Layout picker <small>Umbriel modes</small></span
+                >
+              </div>
+              <p>
+                An animated cat that runs faster when the CPU sweats, a Pomodoro
+                timer, clipboard history, and a whole novel browser — all
+                sitting in your bar or control centre.
+              </p>
+            </article>
+
+            <!-- Keys -->
+            <article class="bento-card card-keys reveal" data-spot>
+              <span class="card-tag">muscle memory included</span>
+              <h3>Keys you'll <em>actually use.</em></h3>
+              <ul class="key-list">
+                <li>
+                  <span>Control center</span
+                  ><span class="kbd-group"><kbd>Super</kbd><kbd>D</kbd></span>
+                </li>
+                <li>
+                  <span>Wallpaper picker</span
+                  ><span class="kbd-group"><kbd>Super</kbd><kbd>,</kbd></span>
+                </li>
+                <li>
+                  <span>Gifi picker</span
+                  ><span class="kbd-group"><kbd>Super</kbd><kbd>.</kbd></span>
+                </li>
+                <li>
+                  <span>Launcher</span
+                  ><span class="kbd-group"><kbd>Alt</kbd><kbd>Space</kbd></span>
+                </li>
+                <li>
+                  <span>Overview</span
+                  ><span class="kbd-group"><kbd>Super</kbd><kbd>Tab</kbd></span>
+                </li>
+              </ul>
+              <a
+                class="card-link"
+                href="https://github.com/deadduck-09/Noctara-Dots/blob/main/docs/Keybindings.md"
+                target="_blank"
+                rel="noopener"
+                >Every shortcut <span aria-hidden="true">↗</span></a
+              >
+            </article>
+          </div>
+
+          <div class="stat-strip reveal" aria-label="Noctara-dots at a glance">
+            <div class="stat">
+              <span class="stat-value" data-target="4" data-pad="2">04</span
+              ><span class="stat-label">compositors, one shared style</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value" data-target="14" data-pad="2">21</span
+              ><span class="stat-label">config modules, cleanly split</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value" data-target="8" data-pad="2">09</span
+              ><span class="stat-label">Noctalia shell presets to try</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value" data-target="17" data-pad="2">01</span
+              ><span class="stat-label">Umbriel animation presets to try</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ 02 · Install builder ════════════════════════════════════ -->
+      <section class="section build" id="build" aria-labelledby="build-title">
+        <div class="section-glow glow-b" aria-hidden="true"></div>
+        <div class="section-inner build-grid">
+          <div class="build-copy reveal">
+            <span class="section-kicker"><i>03</i> Built to your taste</span>
+            <h2 class="section-title" id="build-title">
+              Your install, <em>your rules.</em>
+            </h2>
+            <p class="section-lede">
+              One line clones the repo and starts the installer. No config files
+              harmed before a backup is taken.
+            </p>
+            <ul class="build-points">
+              <li>
+                <span>01</span>
+                <div>
+                  <strong>Arch Linux only.</strong> It checks for
+                  <code>/etc/arch-release</code>, refuses to run as root, and
+                  stops early with a readable error.
+                </div>
+              </li>
+              <li>
+                <span>02</span>
+                <div>
+                  <strong>Your shell, your call.</strong> Fish by default, Zsh
+                  if you insist, or keep whatever you already have.
+                  <code>NOCTARA_SHELL</code> only applies to auto mode.
+                </div>
+              </li>
+              <li>
+                <span>03</span>
+                <div>
+                  <strong>Nothing is a black box.</strong> Every step lands in
+                  <code>~/.cache/noctara-dots/install.log</code>, and menu mode
+                  adds a dry run.
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="builder reveal" aria-label="Install command builder">
+            <div class="builder-top">
+              <span class="window-dots" aria-hidden="true"
+                ><i></i><i></i><i></i
+              ></span>
+              <span class="builder-title">noctara-install — builder</span>
+              <span class="builder-badge"><i></i>live</span>
+            </div>
+
+            <div class="builder-form">
+              <fieldset class="builder-group">
+                <legend>Shell</legend>
+                <div
+                  class="seg"
+                  role="group"
+                  aria-label="Shell choice"
+                  id="shellGroup"
+                >
+                  <button
+                    type="button"
+                    class="seg-btn is-active"
+                    data-shell="2"
+                    aria-pressed="true"
+                  >
+                    Fish <small>default</small>
+                  </button>
+                  <button
+                    type="button"
+                    class="seg-btn"
+                    data-shell="1"
+                    aria-pressed="false"
+                  >
+                    Zsh
+                  </button>
+                  <button
+                    type="button"
+                    class="seg-btn"
+                    data-shell="3"
+                    aria-pressed="false"
+                  >
+                    Keep mine
+                  </button>
+                </div>
+              </fieldset>
+              <fieldset class="builder-group">
+                <legend>Mode</legend>
+                <div
+                  class="seg"
+                  role="group"
+                  aria-label="Install mode"
+                  id="modeGroup"
+                >
+                  <button
+                    type="button"
+                    class="seg-btn is-active"
+                    data-mode="auto"
+                    aria-pressed="true"
+                  >
+                    Auto <small>no questions</small>
+                  </button>
+                  <button
+                    type="button"
+                    class="seg-btn"
+                    data-mode="menu"
+                    aria-pressed="false"
+                  >
+                    Menu <small>guided</small>
+                  </button>
+                </div>
+              </fieldset>
+            </div>
+
+            <p class="builder-note" id="builderNote" aria-live="polite">
+              Auto mode installs everything, backs up existing configs and
+              deploys only the compositors you actually have installed.
+            </p>
+
+            <div class="command-box">
+              <div class="command-head">
+                <span><i></i> ~ / terminal</span>
+                <button class="copy-mini" id="builderCopy" type="button">
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="13"
+                    height="13"
+                    aria-hidden="true"
+                  >
+                    <path
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M9 8.5V5.8A1.8 1.8 0 0 1 10.8 4h7.4A1.8 1.8 0 0 1 20 5.8v7.4a1.8 1.8 0 0 1-1.8 1.8h-2.7M4 10.8A1.8 1.8 0 0 1 5.8 9h7.4a1.8 1.8 0 0 1 1.8 1.8v7.4a1.8 1.8 0 0 1-1.8 1.8H5.8A1.8 1.8 0 0 1 4 18.2v-7.4Z"
+                    />
+                  </svg>
+                  <span>Copy</span>
+                </button>
+              </div>
+              <pre
+                class="command-pre"
+                aria-live="polite"
+              ><span class="cmd-prompt" aria-hidden="true">$</span> <code id="builderCommandText">git clone https://github.com/deadduck-09/Noctara-Dots.git &amp;&amp; cd Noctara-Dots &amp;&amp; ./install.sh</code></pre>
+            </div>
+
+            <div class="builder-steps" aria-hidden="true">
+              <span style="--i: 0">backup</span>
+              <span style="--i: 1">packages</span>
+              <span style="--i: 2">configs</span>
+              <span style="--i: 3">first login</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ 03 · Vault ══════════════════════════════════════════════ -->
+      <section class="section vault" id="vault" aria-labelledby="vault-title">
+        <div class="section-glow glow-c" aria-hidden="true"></div>
+        <div class="section-inner">
+          <header class="section-head reveal">
+            <span class="section-kicker"><i>04</i> The vault</span>
+            <h2 class="section-title" id="vault-title">
+              Make yourself at, <em>HOME.</em>
+            </h2>
+            <p class="section-lede">
+              Eighteen Obsidian-ready notes cover every keybind, template,
+              plugins— with wikilinks, callouts and file paths so you know how
+              everything works, Start with these six.
+            </p>
+          </header>
+
+          <div class="vault-grid">
+            <a
+              class="vault-card reveal"
+              href="https://github.com/deadduck-09/Noctara-Dots/blob/main/docs/Getting%20Started.md"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="vault-num">01</span>
+              <strong>Getting Started</strong>
+              <p>
+                Requirements, installer modes, what gets deployed, backups,
+                restore and first login.
+              </p>
+              <span class="vault-go"
+                >Read note <i aria-hidden="true">↗</i></span
+              >
+            </a>
+            <a
+              class="vault-card reveal"
+              href="https://github.com/deadduck-09/Noctara-Dots/blob/main/docs/Theming.md"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="vault-num">02</span>
+              <strong>Theming</strong>
+              <p>
+                The wallpaper-to-everything palette pipeline, template outputs,
+                and how to change them for good.
+              </p>
+              <span class="vault-go"
+                >Read note <i aria-hidden="true">↗</i></span
+              >
+            </a>
+            <a
+              class="vault-card reveal"
+              href="https://github.com/deadduck-09/Noctara-Dots/blob/main/docs/Compositors.md"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="vault-num">03</span>
+              <strong>Compositors</strong>
+              <p>
+                What separates Niri, Hyprland, MangoWM and Umbriel — feature
+                matrix included.
+              </p>
+              <span class="vault-go"
+                >Read note <i aria-hidden="true">↗</i></span
+              >
+            </a>
+            <a
+              class="vault-card reveal"
+              href="https://github.com/deadduck-09/Noctara-Dots/blob/main/docs/Keybindings.md"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="vault-num">04</span>
+              <strong>Keybindings</strong>
+              <p>
+                The shared Super+ muscle memory and every compositor's extra
+                shortcuts.
+              </p>
+              <span class="vault-go"
+                >Read note <i aria-hidden="true">↗</i></span
+              >
+            </a>
+            <a
+              class="vault-card reveal"
+              href="https://github.com/deadduck-09/Noctara-Dots/blob/main/docs/Applications.md"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="vault-num">05</span>
+              <strong>Applications</strong>
+              <p>
+                Neovim, mpv, Yazi, MPD, Sonora, Luciole, btop, cava and the rest
+                of the stack.
+              </p>
+              <span class="vault-go"
+                >Read note <i aria-hidden="true">↗</i></span
+              >
+            </a>
+            <a
+              class="vault-card reveal"
+              href="https://github.com/deadduck-09/Noctara-Dots/blob/main/docs/Troubleshooting.md"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="vault-num">06</span>
+              <strong>Troubleshooting</strong>
+              <p>
+                The first three commands to run, plus fixes for the usual
+                suspects and missing plugins.
+              </p>
+              <span class="vault-go"
+                >Read note <i aria-hidden="true">↗</i></span
+              >
+            </a>
+          </div>
+
+          <a
+            class="vault-all reveal"
+            href="https://github.com/deadduck-09/Noctara-Dots/tree/main/docs"
+            target="_blank"
+            rel="noopener"
+          >
+            <span>Browse all 18 notes in the vault</span>
+            <span class="vault-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- ══ 04 · Finale ═════════════════════════════════════════════ -->
+      <section class="finale" id="install" aria-labelledby="finale-title">
+        <div class="finale-rings" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+        </div>
+        <img
+          class="finale-logo"
+          src="assets/Logo.png"
+          width="512"
+          height="382"
+          alt=""
+          aria-hidden="true"
+        />
+        <div class="finale-inner reveal">
+          <span class="section-kicker"><i>05</i> Move in tonight</span>
+          <h2 id="finale-title">
+            Your desktop deserves <em>better life choices.</em>
+          </h2>
+          <p>
+            Arch Linux, four compositors and one very long night ahead. The
+            stars are already out.
+          </p>
+          <div class="finale-actions">
+            <button
+              class="btn btn-install"
+              id="finalCopy"
+              type="button"
+              aria-label="Copy the installation command"
+            >
+              <span class="btn-prompt" aria-hidden="true">&gt;_</span>
+              <span class="btn-copy">
+                <small>one-line setup</small>
+                <strong id="finalCopyLabel">Copy install command</strong>
+              </span>
+              <span class="copy-state" aria-hidden="true">
+                <svg
+                  class="icon-copy"
+                  viewBox="0 0 24 24"
+                  width="17"
+                  height="17"
+                >
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M9 8.5V5.8A1.8 1.8 0 0 1 10.8 4h7.4A1.8 1.8 0 0 1 20 5.8v7.4a1.8 1.8 0 0 1-1.8 1.8h-2.7M4 10.8A1.8 1.8 0 0 1 5.8 9h7.4a1.8 1.8 0 0 1 1.8 1.8v7.4a1.8 1.8 0 0 1-1.8 1.8H5.8A1.8 1.8 0 0 1 4 18.2v-7.4Z"
+                  />
+                </svg>
+                <svg
+                  class="icon-check"
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                >
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.1"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="m5 12.5 4.4 4.4L19 7.3"
+                  />
+                </svg>
+              </span>
+            </button>
+            <a
+              class="btn btn-ghost"
+              href="https://github.com/deadduck-09/Noctara-Dots"
+              target="_blank"
+              rel="noopener"
+            >
+              <span>Star on GitHub</span>
+              <span class="ghost-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <div class="finale-meta">
+            <span><b>Arch Linux</b> only</span>
+            <span><b>GPL-3.0</b> licensed</span>
+            <span><b>v3.4.0</b> installer</span>
+            <span><b>Backups</b> automatic</span>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <div class="site-footer-inner">
+          <a class="brand" href="#top" aria-label="Back to top">
+            <img src="assets/Logo.png" width="512" height="382" alt="" />
+            <span class="brand-text">noctara<span>.dots</span></span>
+          </a>
+          <p class="site-footer-note">
+            Built for Arch Linux + Wayland.
+            <span
+              >Made with too many late nights and at least one working
+              compositor.</span
+            >
+          </p>
+          <nav class="site-footer-links" aria-label="Footer">
+            <a href="#features">Features</a>
+            <a href="#build">Install</a>
+            <a href="#vault">Docs</a>
+            <a
+              href="https://github.com/deadduck-09/Noctara-Dots"
+              target="_blank"
+              rel="noopener"
+              >GitHub <span aria-hidden="true">↗</span></a
+            >
+          </nav>
+        </div>
+        <div class="site-footer-base">
+          <span>© 2026 Noctara-dots</span>
+        </div>
+      </footer>
+    </main>
+
+    <button class="to-top" id="toTop" type="button" aria-label="Back to top">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+        <path
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M12 19V5m-6 6 6-6 6 6"
+        />
+      </svg>
+    </button>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <span class="toast-icon" aria-hidden="true">✓</span>
+      <div>
+        <strong>Copied to clipboard</strong>
+        <span>Paste it in a terminal — Arch only, backups included.</span>
+      </div>
+    </div>
+
+    <!-- Secret Noctara mode (typing "noctara" anywhere) -->
+    <div class="noctara-egg" id="noctaraEgg">
+      <canvas class="egg-sky" id="eggSky" aria-hidden="true"></canvas>
+      <div class="egg-mascot" role="status" aria-live="polite">
+        <div class="egg-moon" aria-hidden="true">
+          <svg viewBox="0 0 120 120" width="112" height="112">
+            <defs>
+              <linearGradient id="eggMoonFill" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fffaff" />
+                <stop offset="52%" stop-color="var(--accent)" />
+                <stop offset="100%" stop-color="var(--accent-2)" />
+              </linearGradient>
+            </defs>
+            <circle cx="60" cy="60" r="49" fill="url(#eggMoonFill)" />
+            <ellipse
+              cx="30"
+              cy="38"
+              rx="10"
+              ry="7"
+              fill="#ffffff"
+              opacity="0.26"
+              transform="rotate(-28 30 38)"
+            />
+            <circle cx="88" cy="88" r="7" fill="#1a0f33" opacity="0.16" />
+            <circle cx="32" cy="90" r="4.5" fill="#1a0f33" opacity="0.12" />
+            <g class="egg-sunglasses">
+              <rect
+                x="24"
+                y="47"
+                width="31"
+                height="19"
+                rx="9"
+                fill="#150b2c"
+                stroke="#fff"
+                stroke-width="3"
+              />
+              <rect
+                x="65"
+                y="47"
+                width="31"
+                height="19"
+                rx="9"
+                fill="#150b2c"
+                stroke="#fff"
+                stroke-width="3"
+              />
+              <path
+                d="M55 55h10M24 53H14M96 53h10"
+                fill="none"
+                stroke="#fff"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+              <path
+                d="M32 52h9"
+                fill="none"
+                stroke="#fff"
+                stroke-width="2"
+                stroke-linecap="round"
+                opacity="0.6"
+              />
+              <path
+                d="M73 52h9"
+                fill="none"
+                stroke="#fff"
+                stroke-width="2"
+                stroke-linecap="round"
+                opacity="0.6"
+              />
+            </g>
+            <path
+              d="M48 79c5 6 15 6 21 1"
+              fill="none"
+              stroke="#2a1747"
+              stroke-width="4"
+              stroke-linecap="round"
+            />
+            <ellipse
+              cx="30"
+              cy="77"
+              rx="7"
+              ry="4"
+              fill="#ff8fc7"
+              opacity="0.45"
+            />
+            <ellipse
+              cx="91"
+              cy="77"
+              rx="7"
+              ry="4"
+              fill="#ff8fc7"
+              opacity="0.45"
+            />
+          </svg>
+          <span class="egg-spark egg-spark-1">✦</span>
+          <span class="egg-spark egg-spark-2">✦</span>
+          <span class="egg-spark egg-spark-3">✧</span>
+        </div>
+        <div class="egg-bubble">
+          <span class="egg-kicker">✦ secret ending unlocked ✦</span>
+          <strong id="eggLine"
+            >Your desktop called. It wants better life choices.</strong
+          >
+          <span class="egg-sub" id="eggSub"
+            >noctara mode · 100% purple · 0% productivity</span
+          >
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="lightbox"
+      id="lightbox"
+      aria-hidden="true"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Showcase preview"
+    >
+      <button
+        class="lightbox-close"
+        id="lightboxClose"
+        type="button"
+        aria-label="Close preview"
+      >
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            d="m6 6 12 12M18 6 6 18"
+          />
+        </svg>
+      </button>
+      <div class="lightbox-inner">
+        <div class="lightbox-live" id="lightboxLive" hidden></div>
+        <img
+          id="lightboxImg"
+          src="assets/themes/nebula/desktop-cc.png"
+          alt=""
+        />
+        <div class="lightbox-meta">
+          <span id="lightboxNum">01 / 06</span>
+          <strong id="lightboxTitle">The desktop</strong>
+          <span id="lightboxDesc"
+            >A control center that borrows its colors from your wallpaper —
+            clock, media, weather, and toggles in one quiet corner.</span
+          >
+        </div>
+      </div>
+    </div>
+
+    <script src="hero.js?v=11"></script>
+    <script src="site.js?v=11"></script>
+    <script src="features.js?v=11"></script>
+    <script src="alive.js?v=1"></script>
+  </body>
+</html>

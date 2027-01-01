@@ -1,0 +1,10 @@
+.spark-layer { position: fixed; inset: 0; z-index: 9999; pointer-events: none; }
+.cursor-shine { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; transition: opacity .35s; mix-blend-mode: screen; background: radial-gradient(260px circle at var(--px, 50%) var(--py, 50%), color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%); }
+:hover > .cursor-shine { opacity: 1; }
+.ex-card { position: relative; }
+.plugin-pill, .key-list li, .backup-row, .stat { transition: scale .25s ease, color .25s ease; }
+.key-list li:hover, .backup-row:hover, .stat:hover { scale: 1.03; color: var(--accent); }
+.ex-tiles i { transition: scale .25s ease, background-color .25s ease; }
+.ex-tiles i:hover { scale: .96; background: color-mix(in srgb, var(--accent) 18%, var(--surface)); }
+.finale-logo, .brand img { transition: rotate .4s ease, scale .4s ease; }
+.brand:hover img { rotate: -8deg; scale: 1.1; }
